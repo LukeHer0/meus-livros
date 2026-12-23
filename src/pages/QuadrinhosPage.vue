@@ -1,7 +1,7 @@
 <template>
   <div class="comics-page">
     <h2>Quadrinhos</h2>
-    <p class="comics-intro">Suas HQs, mangás e graphic novels, com páginas contabilizadas separadamente dos livros.</p>
+    <p class="comics-intro">Suas HQs, mangás e graphic novels. As graphic novels também aparecem na biblioteca.</p>
     <p v-if="loadError" role="alert">{{ loadError }} <button @click="loadComics">Tentar novamente</button></p>
     <p v-else-if="!isLoaded" role="status">Carregando quadrinhos…</p>
     <template v-else>
@@ -19,7 +19,7 @@
         </div>
         <p class="comics-intro" role="status">{{ filteredComics.length }} de {{ comics.length }} quadrinhos</p>
         <div class="comics-grid">
-          <button v-for="comic in filteredComics" :key="comic.original_index" class="comic-card" @click="selectedComic = comic">
+          <button v-for="comic in filteredComics" :key="(comic.collection || 'books') + comic.original_index" class="comic-card" @click="selectedComic = comic">
             <img :src="getCover(comic)" alt="" loading="lazy" @error="coverError($event, comic)" />
             <strong>{{ comic.title }}</strong>
             <span v-if="comic.series_name">{{ comic.series_name }}{{ comic.series_number ? ` · Vol. ${comic.series_number}` : '' }}</span>
@@ -29,7 +29,7 @@
         <p v-if="!filteredComics.length">Nenhum quadrinho encontrado.</p>
       </template>
     </template>
-    <BookModal :book="selectedComic" collection="comics" @close="selectedComic = null" />
+    <BookModal :book="selectedComic" :collection="selectedComic?.collection" @close="selectedComic = null" />
   </div>
 </template>
 

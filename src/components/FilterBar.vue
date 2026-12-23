@@ -18,6 +18,11 @@
             <option value="">Todas as Décadas</option>
             <option v-for="d in availableDecades" :key="d" :value="d">Anos {{ d }}</option>
           </select>
+          <select v-model="filterReadYear" aria-label="Filtrar por ano de leitura">
+            <option value="">Ano de leitura</option>
+            <option v-for="year in availableReadYears" :key="year" :value="year">{{ year }}</option>
+          </select>
+
           <select v-model="filterPublisher" aria-label="Filtrar por editora">
             <option value="">Todas as Editoras</option>
             <option v-for="publisher in availablePublishers" :key="publisher" :value="publisher">{{ publisher }}</option>
@@ -54,6 +59,8 @@ const {
   filterGenre,
   filterCountry,
   filterDecade,
+  filterReadYear,
+  availableReadYears,
   filterPublisher,
   availablePublishers,
   sortBy,
