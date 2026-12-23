@@ -2000,5 +2000,74 @@
     "isbn": "9788506070109",
     "cover_url": "https://m.media-amazon.com/images/I/81e2RH0GaVL._UF1000,1000_QL80_.jpg",
     "review_format": "text"
+  },
+  {
+    "title": "Watchmen - Volume um",
+    "author": ["Alan Moore", "Dave Gibbons"],
+    "country": "EUA",
+    "original_language": "inglês",
+    "year": 1987,
+    "publisher": "Panini",
+    "pages": 212,
+    "read_in": 2026,
+    "rate": 4.5,
+    "review": "",
+    "source": "Físico",
+    "series_name": "Watchmen",
+    "series_number": 1,
+    "genre": [
+      "Ficção",
+      "Graphic Novel",
+      "Mistério"
+    ],
+    "isbn": "9788573515596",
+    "cover_url": "https://m.media-amazon.com/images/I/61BvMZbTw9L._AC_UF1000,1000_QL80_.jpg",
+    "review_format": "text"
+  },
+  {
+    "title": "Watchmen - Volume dois",
+    "author": ["Alan Moore", "Dave Gibbons"],
+    "country": "EUA",
+    "original_language": "inglês",
+    "year": 1987,
+    "publisher": "Panini",
+    "pages": 212,
+    "read_in": 2026,
+    "rate": 4.5,
+    "review": "",
+    "source": "Físico",
+    "series_name": "Watchmen",
+    "series_number": 2,
+    "genre": [
+      "Ficção",
+      "Graphic Novel",
+      "Mistério"
+    ],
+    "isbn": "9788573515596",
+    "cover_url": "https://m.media-amazon.com/images/I/81-FVBiXj+L._UF1000,1000_QL80_.jpg",
+    "review_format": "text"
+  },
+  {
+    "title": "O velho e o mar",
+    "author": "Ernest Hemingway",
+    "country": "EUA",
+    "original_language": "inglês",
+    "year": 1952,
+    "publisher": "Bertrand Brasil",
+    "pages": 128,
+    "read_in": 2026,
+    "rate": 3.5,
+    "review": "",
+    "source": "Físico",
+    "series_name": null,
+    "series_number": null,
+    "genre": [
+      "Ficção",
+      "Novela",
+      "Aventura"
+    ],
+    "isbn": "9788528607598",
+    "cover_url": "https://static.skeelo.com/remote/320/480/100/https://skoob.s3.amazonaws.com/livros/1434/O_VELHO_E_O_MAR_1368493304B.jpg",
+    "review_format": "text"
   }
 ]

@@ -15,6 +15,7 @@ const loadError = ref('')
 const filterGenre = ref('')
 const filterCountry = ref('')
 const filterDecade = ref('')
+const filterReadYear = ref('')
 const filterPublisher = ref('')
 const normalizePublisher = value => String(value || '').trim().toLocaleLowerCase('pt-BR')
 const availablePublishers = computed(() => [...new Map(books.value.filter(book => book.publisher?.trim()).map(book => [normalizePublisher(book.publisher), book.publisher.trim()])).values()].sort((a, b) => a.localeCompare(b, 'pt-BR')))
@@ -85,16 +86,23 @@ const availableDecades = computed(() => {
   return [...decades].sort((a, b) => b - a)
 })
 
+const availableReadYears = computed(() => {
+  const years = books.value.map((book) => Number(book.read_in))
+  return [...new Set(years.filter((year) => Number.isInteger(year) && year > 0))]
+    .sort((a, b) => b - a)
+})
+
 // --- Computed: filtros ativos ---
 
 const hasActiveFilters = computed(
-  () => filterGenre.value || filterCountry.value || filterDecade.value || filterPublisher.value
+  () => filterGenre.value || filterCountry.value || filterDecade.value || filterReadYear.value || filterPublisher.value
 )
 
 function resetFilters() {
   filterGenre.value = ''
   filterCountry.value = ''
   filterDecade.value = ''
+  filterReadYear.value = ''
   filterPublisher.value = ''
 }
 
@@ -117,6 +125,9 @@ const sortedBooks = computed(() => {
   }
   if (filterDecade.value) {
     list = list.filter((b) => b.decade === Number(filterDecade.value))
+  }
+  if (filterReadYear.value) {
+    list = list.filter((book) => Number(book.read_in) === filterReadYear.value)
   }
 
   return list.sort((a, b) => {
@@ -242,6 +253,8 @@ export function useBooks() {
     filterGenre,
     filterCountry,
     filterDecade,
+    filterReadYear,
+    availableReadYears,
     filterPublisher,
     availablePublishers,
     sortBy,
